@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Family Messenger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h2>Contacts</h2>
+        <button id="darkModeToggle" aria-label="Toggle dark mode">
+          <span class="sun">🌞</span>
+          <span class="moon">🌙</span>
+        </button>
+      </header>
+      <input type="text" id="contactSearch" placeholder="Search contacts..." class="contact-search">
+      <ul class="contact-list"></ul>
+    </aside>
+    <!-- Chat Area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <img id="chatProfilePhoto" class="chat-profile-photo" src="" alt="Profile"/>
+        <div class="chat-info">
+          <div>
+            <span id="chatContactName" class="chat-contact-name">Contact</span>
+            <span id="chatContactStatus" class="chat-contact-status">🟢 Online</span>
+          </div>
+          <span id="chatLastSeen" class="chat-lastseen">Last seen: --</span>
+        </div>
+        <button class="call-btn" id="callBtn" aria-label="Call">
+          <svg height="25" width="25" viewBox="0 0 24 24" fill="none">
+            <path stroke="currentColor" stroke-width="2" d="M16.7 21c-4.4 0-8.7-3.2-10.4-7.5-.3-.8-.1-1.7.6-2.2l2.1-1.7c.7-.6 1.8-.4 2.3.4l1.1 1.7c.5.8.3 1.8-.6 2.3l-.8.6c1.3 2.3 3.3 4.3 5.6 5.6l.6-.8c.5-.7 1.5-.9 2.3-.6l1.7 1.1c.8.5.9 1.6.4 2.3l-1.7 2.1c-.6.7-1.4.9-2.2.6z"/>
+          </svg>
+        </button>
+        <button class="chat-action-btn" id="deleteChatBtn" title="Delete This Chat" aria-label="Delete Chat">
+          🗑️
+        </button>
+        <button class="chat-action-btn" id="resetAllBtn" title="Reset All Chats" aria-label="Reset All Chats">
+          ♻️
+        </button>
+        <button class="chat-action-btn" id="bgUploadBtn" title="Change Chat Background" aria-label="Change Background">
+          🖼️
+        </button>
+        <input type="file" id="bgUpload" accept="image/*" style="display:none"/>
+      </header>
+      <div id="messages" class="messages"></div>
+      <footer class="chat-input-area">
+        <button id="emojiBtn" title="Emoji picker">😀</button>
+        <div id="emojiPicker" class="emoji-picker" style="display:none">
+          <span>😄</span><span>😂</span><span>❤️</span><span>👍</span><span>🙏</span>
+        </div>
+        <input
+          type="text"
+          id="chatInput"
+          class="chat-input"
+          autocomplete="off"
+          placeholder="Type a message"
+          aria-label="Type a message"
+        />
+        <button id="voiceBtn" title="Voice input">🎤</button>
+        <button id="sendBtn" class="send-btn" aria-label="Send message">Send</button>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
